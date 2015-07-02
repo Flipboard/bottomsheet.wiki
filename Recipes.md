@@ -1,11 +1,11 @@
-#### GenericViewTransformer
+#### BasicViewTransformer
 
-This is a BaseViewTransformer that insets the content view slightly behind the bottom sheet as it's open.
+This is a InsetViewTransformer that insets the content view slightly behind the bottom sheet as it's open.
 
 [GIF](http://i.imgur.com/0u77ydX.gif)
 
 ```java
-public class GenericViewTransformer extends BaseViewTransformer {
+public class InsetViewTransformer extends BaseViewTransformer {
     @Override
     public void transformView(float translation, float maxTranslation, float peekedTranslation, BottomSheetLayout parent, View view) {
         float progress = Math.min(translation / peekedTranslation, 1);
