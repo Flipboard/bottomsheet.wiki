@@ -1,4 +1,4 @@
 Welcome to the bottomsheet wiki!
 
-* [API Documentation](link)
+* [API Documentation](https://github.com/Flipboard/bottomsheet/wiki/API-Documentation)
 * [Recipes](link)
