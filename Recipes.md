@@ -2,6 +2,8 @@
 
 This is a BaseViewTransformer that insets the content view slightly behind the bottom sheet as it's open.
 
+[GIF](http://i.imgur.com/0u77ydX.gif)
+
 ```java
 public class GenericViewTransformer extends BaseViewTransformer {
     @Override
@@ -31,4 +33,26 @@ public class GenericViewTransformer extends BaseViewTransformer {
 }
 ```
 
-![GenericViewTransformer](http://i.imgur.com/0u77ydX.gif)
+#### Handling backpress
+
+Our convention at Flipboard is to handle interaction between the bottomsheet and back button presses via `onBackPressed()` in a base activity. You can see this as well in the sample app.
+
+```java
+public class BaseActivity extends AppCompatActivity {
+
+    protected BottomSheetLayout bottomSheetLayout;
+
+    @Override
+    public void onBackPressed() {
+        if (bottomSheetLayout.isSheetShowing()) {
+            if (bottomSheetLayout.getState() == BottomSheetLayout.State.EXPANDED) {
+                bottomSheetLayout.peekSheet();
+            } else {
+                bottomSheetLayout.dismissSheet();
+            }
+        } else {
+            super.onBackPressed();
+        }
+    }
+}
+```
