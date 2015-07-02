@@ -1,6 +1,6 @@
 ##API
 
-###BottomSheetLayout
+#### BottomSheetLayout
  ```java
 /**
  * Set the presented sheet to be in an expanded state.
@@ -117,7 +117,7 @@ public void setUseHardwareLayerWhileAnimating(boolean useHardwareLayerWhileAnima
 public void setOnSheetStateChangeListener(OnSheetStateChangeListener onSheetStateChangeListener);
 ```
 
-###OnSheetDismissedListener
+#### OnSheetDismissedListener
 ```java
 /**
  * Called when the presented sheet has been dismissed.
@@ -127,7 +127,7 @@ public void setOnSheetStateChangeListener(OnSheetStateChangeListener onSheetStat
 void onDismissed(BottomSheet bottomSheet);
 ```
 
-###ViewTransformer
+#### ViewTransformer
 ```java
 /**
  * Called on every frame while animating the presented sheet. This method allows you to coordinate
