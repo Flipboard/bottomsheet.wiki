@@ -33,32 +33,6 @@ public class InsetViewTransformer extends BaseViewTransformer {
 }
 ```
 
-#### Manually handling backpress
-
-Our convention at Flipboard is to handle interaction between the bottomsheet and back button presses via `onBackPressed()` in a base activity. You can see this as well in the sample app.
-
-**Note:** As of v1.3, BottomSheetLayout can handle this directly for you.
-
-```java
-public class BaseActivity extends AppCompatActivity {
-
-    protected BottomSheetLayout bottomSheetLayout;
-
-    @Override
-    public void onBackPressed() {
-        if (bottomSheetLayout.isSheetShowing()) {
-            if (bottomSheetLayout.getState() == BottomSheetLayout.State.EXPANDED) {
-                bottomSheetLayout.peekSheet();
-            } else {
-                bottomSheetLayout.dismissSheet();
-            }
-        } else {
-            super.onBackPressed();
-        }
-    }
-}
-```
-
 #### Shadow and elevation
 
 The Material Design spec specifies that bottom sheets should have an elevation of 16dp. The commons components all have this, but this is something that has to be implements on a per-view basis and can't be handled by `BottomSheetLayout` directly. Here is how we do it in our sheet views:
