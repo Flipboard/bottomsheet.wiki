@@ -33,9 +33,11 @@ public class InsetViewTransformer extends BaseViewTransformer {
 }
 ```
 
-#### Handling backpress
+#### Manually handling backpress
 
 Our convention at Flipboard is to handle interaction between the bottomsheet and back button presses via `onBackPressed()` in a base activity. You can see this as well in the sample app.
+
+**Note:** As of v1.3, BottomSheetLayout can handle this directly for you.
 
 ```java
 public class BaseActivity extends AppCompatActivity {
@@ -56,3 +58,39 @@ public class BaseActivity extends AppCompatActivity {
     }
 }
 ```
+
+#### Shadow and elevation
+
+The Material Design spec specifies that bottom sheets should have an elevation of 16dp. The commons components all have this, but this is something that has to be implements on a per-view basis and can't be handled by `BottomSheetLayout` directly. Here is how we do it in our sheet views:
+
+```java
+
+// In your view class, override this method
+@Override
+protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+    // Necessary for showing elevation on 5.0+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        setOutlineProvider(new Util.ShadowOutline(w, h));
+    }
+}
+
+// ShadowOutline implementation
+@TargetApi(21)
+static class ShadowOutline extends ViewOutlineProvider {
+
+    int width;
+    int height;
+
+    ShadowOutline(int width, int height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    @Override
+    public void getOutline(View view, Outline outline) {
+        outline.setRect(0, 0, width, height);
+    }
+}
+```
+
+Now you'll have an appropriate shadow when you set elevation!
