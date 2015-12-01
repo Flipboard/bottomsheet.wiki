@@ -59,17 +59,6 @@ public void showWithSheetView(View sheetView);
 public void showWithSheetView(View sheetView, ViewTransformer viewTransformer);
 
 /**
- * Present a sheet view to the user.
- *
- * @param sheetView The sheet to be presented.
- * @param viewTransformer The view transformer to use 
- *        when presenting the sheet.
- * @param onSheetDismissedListener The listener to notify 
- *        when the sheet is dismissed.
- */
-public void showWithSheetView(View sheetView, ViewTransformer viewTransformer, OnSheetDismissedListener onSheetDismissedListener);
-
-/**
  * Dismiss the sheet currently being presented.
  */
 public void dismissSheet();
@@ -126,12 +115,42 @@ public boolean shouldDimContentView();
 public void setUseHardwareLayerWhileAnimating(boolean useHardwareLayerWhileAnimating);
 
 /**
- * Set a OnSheetStateChangeListener which will be notified 
+ * Add a OnSheetStateChangeListener which will be notified 
  * when the state of the presented sheet changes.
+ * The listener will not be automatically removed, 
+ * so remember to remove it when it's no longer need (probably when the sheet is HIDDEN)
+ * 
  *
  * @param onSheetStateChangeListener the listener to be notified.
  */
-public void setOnSheetStateChangeListener(OnSheetStateChangeListener onSheetStateChangeListener);
+public void addOnSheetStateChangeListener(OnSheetStateChangeListener onSheetStateChangeListener);
+```
+
+```java
+/**
+ * Removes a previously added {@link OnSheetStateChangeListener}.
+ *
+ * @param onSheetStateChangeListener the listener to be removed.
+ */
+public void removeOnSheetStateChangeListener(@NonNull OnSheetStateChangeListener onSheetStateChangeListener);
+```
+
+```java
+/**
+ * Adds an {@link OnSheetDismissedListener} which will be notified when the state of the presented sheet changes.
+ *
+ * @param onSheetDismissedListener the listener to be notified.
+ */
+public void addOnSheetDismissedListener(@NonNull OnSheetDismissedListener onSheetDismissedListener);
+```
+
+```java
+/**
+ * Removes a previously added {@link OnSheetDismissedListener}.
+ *
+ * @param onSheetDismissedListener the listener to be removed.
+ */
+public void removeOnSheetDismissedListener(@NonNull OnSheetDismissedListener onSheetDismissedListener);
 ```
 
 #### OnSheetDismissedListener
